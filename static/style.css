@@ -1,0 +1,29 @@
+:root{--fg:#1f2328;--muted:#59636e;--accent:#0b6bcb;--bg:#fff;--soft:#f4f7fb;--line:#dde3ea}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",system-ui,sans-serif;color:var(--fg);background:var(--bg);line-height:1.9;font-size:17px}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+a{color:var(--accent)}
+.site-header{border-bottom:1px solid var(--line);background:#fff}
+.site-header .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:14px 20px}
+.logo{font-weight:700;font-size:1.1rem;text-decoration:none;color:var(--fg)}
+nav a{margin-left:16px;font-size:.9rem;text-decoration:none}
+.hero{padding:40px 0 10px}.hero h1{margin:0 0 8px;font-size:1.8rem}.hero p{color:var(--muted);margin:0}
+.cards{list-style:none;padding:0;display:grid;gap:12px}
+.cards a{display:block;padding:16px 18px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--fg);background:#fff}
+.cards a:hover{border-color:var(--accent)}
+.cards strong{display:block;font-size:1.05rem;margin-bottom:4px}.cards span{color:var(--muted);font-size:.9rem;line-height:1.6;display:block}
+.post h1{font-size:1.7rem;line-height:1.5;margin:8px 0}
+.post h2{font-size:1.35rem;margin-top:2.4em;padding:6px 0 6px 12px;border-left:5px solid var(--accent);background:var(--soft)}
+.post h3{font-size:1.12rem;margin-top:1.8em}
+.cat{color:var(--accent);font-size:.85rem;margin:32px 0 0;font-weight:700}
+.meta{color:var(--muted);font-size:.85rem}
+.toc{background:var(--soft);border-radius:10px;padding:12px 20px;margin:24px 0}.toc p{margin:0;font-weight:700}.toc ol{margin:6px 0;padding-left:1.4em}
+pre{background:#f6f8fa;border:1px solid var(--line);border-radius:8px;padding:14px;overflow-x:auto;white-space:pre-wrap;font-size:.92rem;line-height:1.7}
+code{font-family:ui-monospace,Menlo,Consolas,monospace}
+:not(pre)>code{background:#f0f2f5;padding:1px 5px;border-radius:4px;font-size:.92em}
+blockquote{margin:1.4em 0;padding:10px 16px;border-left:4px solid #f0b429;background:#fffbea}
+table{border-collapse:collapse;width:100%;font-size:.92rem;display:block;overflow-x:auto}th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}th{background:var(--soft)}
+.related{margin:48px 0;padding-top:16px;border-top:1px solid var(--line)}.related h2{font-size:1.1rem}
+.site-footer{margin-top:60px;border-top:1px solid var(--line);background:var(--soft);font-size:.85rem;color:var(--muted)}
+.site-footer .wrap{padding:20px}.site-footer nav a{margin:0 16px 0 0}
+.notice{font-size:.8rem}

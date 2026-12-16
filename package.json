@@ -1,0 +1,16 @@
+{
+  "name": "ai-site",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "marked": "^18.4.2"
+  },
+  "private": true,
+  "type": "module"
+}
