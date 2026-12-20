@@ -27,3 +27,5 @@ table{border-collapse:collapse;width:100%;font-size:.92rem;display:block;overflo
 .site-footer{margin-top:60px;border-top:1px solid var(--line);background:var(--soft);font-size:.85rem;color:var(--muted)}
 .site-footer .wrap{padding:20px}.site-footer nav a{margin:0 16px 0 0}
 .notice{font-size:.8rem}
+.pr{font-size:.8rem;color:var(--muted);border:1px solid var(--line);display:inline-block;padding:2px 8px;border-radius:4px}
+.aff{font-weight:700}

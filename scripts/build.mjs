@@ -25,6 +25,21 @@ function parse(file) {
   return meta;
 }
 
+// アフィリエイトリンク: [[rakuten:検索語|リンクテキスト]] を もしもアフィリエイト経由の楽天リンクに変換
+const AFF = JSON.parse(fs.readFileSync(path.join(root, 'ops/affiliate.json'), 'utf8'));
+function affiliate(md) {
+  let used = false;
+  const out = md.replace(/\[\[rakuten:([^|\]]+)\|([^\]]+)\]\]/g, (_, q, text) => {
+    used = true;
+    const r = AFF.rakuten;
+    const target = `https://search.rakuten.co.jp/search/mall/${encodeURIComponent(q.trim()).replace(/%20/g, '+')}/`;
+    const href = `https://af.moshimo.com/af/c/click?a_id=${r.a_id}&p_id=${r.p_id}&pc_id=${r.pc_id}&pl_id=${r.pl_id}&url=${encodeURIComponent(target)}`;
+    const imp = `https://i.moshimo.com/af/i/impression?a_id=${r.a_id}&p_id=${r.p_id}&pc_id=${r.pc_id}&pl_id=${r.pl_id}`;
+    return `<a class="aff" href="${esc(href)}" rel="nofollow sponsored noopener" target="_blank" referrerpolicy="no-referrer-when-downgrade">${esc(text.trim())}</a><img src="${esc(imp)}" width="1" height="1" style="border:none;" alt="" loading="lazy">`;
+  });
+  return { md: out, used };
+}
+
 // 見出しに id を付け、目次を作る
 function render(md) {
   const toc = [];
@@ -104,7 +119,8 @@ const posts = fs.readdirSync(postsDir).filter((f) => f.endsWith('.md')).map((f) 
 const fmtDate = (d) => d ? d.replace(/-/g, '/') : '';
 
 for (const p of posts) {
-  const { html, toc } = render(p.body);
+  const aff = affiliate(p.body);
+  const { html, toc } = render(aff.md);
   const canonical = `${SITE_URL}/${p.slug}/`;
   const related = posts.filter((q) => q.slug !== p.slug && q.category === p.category).slice(0, 3);
   const others = related.length ? related : posts.filter((q) => q.slug !== p.slug).slice(0, 3);
@@ -112,6 +128,7 @@ for (const p of posts) {
 <p class="cat">${esc(p.category || '')}</p>
 <h1>${esc(p.title)}</h1>
 <p class="meta">公開: ${fmtDate(p.date)}${p.updated ? ` ／ 更新: ${fmtDate(p.updated)}` : ''}</p>
+${aff.used ? '<p class="pr">この記事にはプロモーション(広告)を含みます。</p>' : ''}
 ${toc.length > 2 ? `<nav class="toc"><p>目次</p><ol>${toc.map((t) => `<li><a href="#${t.id}">${t.text}</a></li>`).join('')}</ol></nav>` : ''}
 ${html}
 </article>
