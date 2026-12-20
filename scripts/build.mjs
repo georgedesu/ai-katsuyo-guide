@@ -93,7 +93,7 @@ ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</script
 ${body}
 </main>
 <footer class="site-footer"><div class="wrap">
-<p class="notice">当サイトはアフィリエイト広告(プロモーション)を含む場合があります。</p>
+<p class="notice">当サイトはアフィリエイト広告(プロモーション)を含む場合があります。Amazonのアソシエイトとして、当メディアは適格販売により収入を得ています。</p>
 <nav><a href="${BASE}/about/">このサイトについて</a><a href="${BASE}/disclosure/">広告について</a><a href="${BASE}/privacy/">プライバシーポリシー</a></nav>
 <p>&copy; ${new Date().getFullYear()} ${esc(cfg.name)}</p>
 </div></footer>
